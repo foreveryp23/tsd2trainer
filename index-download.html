@@ -5,44 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>吞食训练所</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background:#101010; color:#e0e0e0; margin:0; padding:24px; line-height:1.7; }
-    h1 { color:#e8a020; font-size:22px; border-bottom:2px solid #444; padding-bottom:10px; }
-    h2 { color:#6c9cd8; font-size:16px; margin-top:28px; }
-    .wrap { max-width:640px; margin:0 auto; }
-    .badge { display:inline-block; background:#333; color:#fff; padding:2px 8px; border-radius:4px; font-size:12px; margin-right:6px; }
-    .btn { display:inline-block; background:#8b1a1a; color:#fff; padding:10px 22px; border-radius:6px; text-decoration:none; font-weight:bold; margin:8px 8px 8px 0; }
-    .btn.sec { background:#2b5a8b; }
-    .warn { background:#3a2a00; border-left:4px solid #e8a020; padding:10px 14px; margin:16px 0; }
-    .note { background:#1a1a1a; border-left:4px solid #6c9cd8; padding:10px 14px; margin:12px 0; font-size:14px; }
-    code { background:#222; padding:1px 5px; border-radius:3px; font-size:13px; }
-    ul { padding-left:20px; }
-    li { margin:6px 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background:#000002; color:#e8ecf2; margin:0; padding:0; line-height:1.7; }
+    .wrap { max-width:720px; margin:0 auto; padding:0 24px 60px; }
+    h2 { color:#6c9cd8; font-size:18px; margin-top:28px; }
+    code { background:#141922; padding:1px 5px; border-radius:3px; font-size:13px; }
+    ul { padding-left:20px; } li { margin:6px 0; }
     table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
-    th, td { border:1px solid #444; padding:6px 10px; text-align:left; }
-    th { background:#222; }
-  /* 历史更新折叠 + 留言板 */
-.tsd2-more{display:block;width:100%;margin:10px 0 4px;padding:10px 14px;background:#1d2230;color:#9fc3ef;border:1px solid #33405a;border-radius:8px;font-size:14px;cursor:pointer;text-align:center}
-.tsd2-more:hover{background:#243049}
-.tsd2-upd-old{display:none}
-.tsd2-upd-old.tsd2-upd-show{display:block}
-.tsd2-history{margin-top:4px}
-.tsd2-gb{margin-top:34px;padding-top:18px;border-top:1px solid #2a3344}
-.tsd2-gb h2{font-size:18px;color:#d7e3f7;margin:0 0 12px}
-.tsd2-gb-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:420px;overflow-y:auto}
-.tsd2-gb-item{padding:10px 12px;background:#161b26;border:1px solid #232c3d;border-radius:8px}
-.tsd2-gb-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#7f8ea6;margin-bottom:4px}
-.tsd2-gb-nick2{color:#8fd0a0;font-weight:600}
-.tsd2-gb-text{font-size:14px;color:#cfd8e6;line-height:1.6;word-break:break-word;white-space:pre-wrap}
-.tsd2-gb-empty{color:#6b7688;font-size:13px;padding:10px 0}
-.tsd2-gb-form{display:flex;flex-direction:column;gap:8px}
-.tsd2-gb-nick,.tsd2-gb-content{width:100%;box-sizing:border-box;padding:9px 11px;background:#141922;border:1px solid #2b3548;border-radius:8px;color:#dbe4f2;font-size:14px;font-family:inherit;outline:none}
-.tsd2-gb-nick:focus,.tsd2-gb-content:focus{border-color:#4a6fa5}
-.tsd2-gb-content{resize:vertical;min-height:64px}
-.tsd2-gb-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tsd2-gb-hint{font-size:12px;color:#e08a6a;flex:1;min-height:16px}
-.tsd2-gb-submit{padding:9px 22px;background:#2c4a73;color:#eaf2ff;border:none;border-radius:8px;font-size:14px;cursor:pointer}
-.tsd2-gb-submit:hover{background:#376090}
-.tsd2-gb-submit:disabled{opacity:.5;cursor:not-allowed}
+    th, td { border:1px solid #2a3344; padding:6px 10px; text-align:left; } th { background:#141922; }
+
+    /* Hero 主视觉 */
+    .hero { position:relative; width:100vw; margin-left:calc(50% - 50vw); height:clamp(280px, 40vw, 760px); overflow:hidden; background:#000002; }
+    .hero img.hero-poster { width:100%; height:100%; object-fit:contain; display:block; }
+    .hero::after { content:''; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(90deg,#000002 0%,#000002 22%,transparent 32%,transparent 68%,#000002 78%,#000002 100%); }
+    .hero-release { position:absolute; left:0; right:0; bottom:18px; text-align:center; z-index:2;
+      font-size:20px; font-family:'Noto Serif SC','Songti SC',serif; font-weight:400; color:#ffd76a;
+      text-shadow:0 2px 6px #000; }
+
+    /* 简介（无框） */
+    .intro { background:transparent; border:none; padding:24px 0 0; }
+    .intro h3 { font-family:'Noto Serif SC','Songti SC',serif; font-size:20px; font-weight:600; color:#e8a020; margin:22px 0 10px; }
+    .intro h4 { font-family:'Noto Serif SC','Songti SC',serif; font-size:18px; font-weight:600; color:#d8b86a; margin:22px 0 10px; }
+    .intro p { font-size:15px; line-height:26px; color:#e8ecf2; margin:0 0 12px; }
+    .mode-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:6px 0 12px; }
+    .mode-card { background:#000002; border:1px solid #2a3344; border-radius:8px; padding:14px; }
+    .mode-card h4 { font-size:16px; color:#e8a020; margin:0 0 6px; }
+    .mode-card p { font-size:13px; line-height:21px; color:#cfd8e6; margin:0; }
+
+    /* 游戏截图区 */
+    .shots { margin-top:26px; }
+    .shots-label { font-family:'Noto Serif SC','Songti SC',serif; font-size:18px; font-weight:600; color:#d8b86a; margin:16px 0 10px; }
+    .shots-row { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; scrollbar-width:none; }
+    .shots-row::-webkit-scrollbar { display:none; }
+    .shot { flex:0 0 224px; height:140px; padding:0; border:1px solid #2a3344; border-radius:8px; overflow:hidden; background:#000002; cursor:zoom-in; scroll-snap-align:start; }
+    .shot img { width:100%; height:100%; object-fit:cover; display:block; }
+    .shots-hint { text-align:center; font-size:13px; color:#7f8ea6; margin-top:10px; }
+    .lightbox { display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,2,.94); align-items:center; justify-content:center; cursor:zoom-out; }
+    .lightbox.on { display:flex; }
+    .lightbox img { max-width:94vw; max-height:90vh; object-fit:contain; border:1px solid #2a3344; border-radius:8px; }
+
+    /* 下载区（金墨） */
+    .dl { margin-top:30px; }
+    .dl h3 { font-family:'Noto Serif SC','Songti SC',serif; font-size:22px; font-weight:600; color:#e8a020; margin:0 0 14px; }
+    .btn { display:block; width:100%; box-sizing:border-box; text-align:center; text-decoration:none;
+      border:1px solid #c9a961; border-radius:8px; background:#000002; color:#e8a020;
+      padding:16px; font-size:18px; font-weight:600; margin:0 0 12px; }
+    .btn:hover { background:#0a0c10; }
+    .btn.sec { border-color:#6b9cd8; color:#9fc3ef; font-size:14px; padding:13px; font-weight:400; }
+    .btn .dl-count { display:inline-block; margin-left:10px; padding-left:10px; border-left:1px solid rgba(255,255,255,.28); font-size:12px; font-weight:400; color:#d1d5db; white-space:nowrap; }
+
+    /* 说明 / 更新 / 留言（金墨卡片） */
+    .note { background:#000002; border:1px solid #2a3344; border-left:4px solid #c9a961; border-radius:8px; padding:16px 20px; margin:14px 0; font-size:14px; }
+    .upd-card { background:#000002; border:1px solid #2a3344; border-radius:8px; padding:16px 20px; margin:10px 0; }
+    .upd-card h2 { font-family:'Noto Serif SC','Songti SC',serif; color:#d8b86a; font-size:18px; margin:0 0 10px; }
+
+    /* 历史更新折叠 + 留言板（保留 id/class，只换色） */
+    .tsd2-more{display:block;width:100%;margin:10px 0 4px;padding:12px 14px;background:#000002;color:#9fc3ef;border:1px solid #2a3344;border-radius:8px;font-size:14px;cursor:pointer;text-align:center}
+    .tsd2-more:hover{background:#0a0c10}
+    .tsd2-upd-old{display:none}
+    .tsd2-upd-old.tsd2-upd-show{display:block}
+    .tsd2-history{margin-top:4px}
+    .tsd2-gb{margin-top:34px;padding-top:18px;border-top:1px solid #2a3344}
+    .tsd2-gb h2{font-family:'Noto Serif SC','Songti SC',serif;font-size:18px;color:#d8b86a;margin:0 0 12px}
+    .tsd2-gb-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:420px;overflow-y:auto}
+    .tsd2-gb-item{padding:12px 14px;background:#000002;border:1px solid #2a3344;border-radius:8px}
+    .tsd2-gb-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#7f8ea6;margin-bottom:4px}
+    .tsd2-gb-nick2{color:#8fd0a0;font-weight:600}
+    .tsd2-gb-text{font-size:14px;color:#cfd8e6;line-height:1.6;word-break:break-word;white-space:pre-wrap}
+    .tsd2-gb-empty{color:#6b7688;font-size:13px;padding:10px 0}
+    .tsd2-gb-form{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+    .tsd2-gb-nick,.tsd2-gb-content{width:100%;box-sizing:border-box;padding:16px 20px;background:#000002;border:1px solid #2a3344;border-radius:8px;color:#dbe4f2;font-size:14px;font-family:inherit;outline:none}
+    .tsd2-gb-nick{padding:12px 20px}
+    .tsd2-gb-nick:focus,.tsd2-gb-content:focus{border-color:#c9a961}
+    .tsd2-gb-content{resize:vertical;min-height:96px}
+    .tsd2-gb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+    .tsd2-gb-hint{font-size:12px;color:#e08a6a;flex:1;min-height:16px}
+    .tsd2-gb-submit{padding:11px 22px;background:#000002;color:#e8a020;border:1px solid #c9a961;border-radius:8px;font-size:14px;cursor:pointer}
+    .tsd2-gb-submit:hover{background:#0a0c10}
+    .tsd2-gb-submit:disabled{opacity:.5;cursor:not-allowed}
+
+    @media (max-width:720px){ .mode-grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:480px){ .wrap{padding:0 16px 40px} .mode-grid{grid-template-columns:1fr} .shot{flex-basis:200px;height:126px} }
     </style>
 <script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
@@ -68,24 +111,66 @@
 </script></head>
 <body>
   <div class="wrap">
-    <h1>吞食训练所 v3.0.29</h1>
-    <p>
-      <span class="badge">v3.0.29</span>
-      <span class="badge">包名 com.fanmade.tsd2trainerv4</span>
-      <span class="badge">签名 tsd2（apksigner v1+v2+v3）</span>
-    </p>
-    <div class="note">
-      <b>游戏简介：</b>《吞食训练所》复刻经典回合制原汁原味的策略玩法——运筹帷幄的计谋与摧枯拉朽的绝对武力，那场你来我往的对抗。我们剔除了原作跑图解密的繁琐过程，只留纯粹的决策张力：何时布阵、何时用计、何时以力破巧。闲暇片刻开一局，于方寸之间重温运筹与锋芒交错的快意。
+    <div class="hero">
+      <img class="hero-poster" src="https://tsd2-web.pages.dev/assets/mode-pics/all-heroes.png" alt="吞食训练所全员海报">
+      <div class="hero-release">吞食训练所 v3.0.29 现已发布</div>
     </div>
 
-    <p>
-      <a class="btn" data-tsd2-dl href="https://twk2-web.app.workbuddy.host/tsd2-v3.0.29.apk?sharecode=GBLTZ3HZKK&v=3.0.29" download>📥 高速下载吞食训练所 v3.0.29 APK（推荐 · 全新包名·可与旧版并存，约 46.7 MB）<span style="display:inline-block;margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:400;color:rgba(255,255,255,.82);white-space:nowrap">已被下载 <b id="tsd2-dl-count" style="color:#ffd24a">…</b> 次 · 历史累计</span></a>
-      <a class="btn sec" data-tsd2-dl href="https://foreveryp23.github.io/tsd2trainer/tsd2-trainer-formation-v3.0.29.apk" download>📥 备用下载：GitHub（与上方同一安装包）</a>
-      <a class="btn sec" href="https://tsd2-web.pages.dev/" target="_blank" rel="noopener">🌐 网页版直接游玩（Cloudflare Pages）</a>
+    <div class="intro">
+      <h3>关于吞食训练所</h3>
+      <p>《吞食训练所》是一款以三国为背景的回合制策略战棋。剔除原作跑图解密的繁琐，只留最纯粹的抉择张力：何时布阵、何时用计、何时以力破巧。站位决定攻防，计谋左右战局，武将的成长与招募让每一次胜利都有回响。</p>
+      <h4>核心玩法</h4>
+      <p>回合制战棋：逐将下令，站位与阵型决定攻防加成。计谋系统：火、水、石、回复、控制、离间等数十种计策，智力与时机决定成败。武将招募：每胜一场 BOSS 战随机招募新将，百余位三国英杰可纳入麾下。三种自动战斗档位，快慢由你。</p>
+      <h4>九种玩法 · 一局入坑</h4>
+      <div class="mode-grid">
+        <div class="mode-card"><h4>匡扶汉室</h4><p>剧情模式 · 刘备、关羽、张飞五人起家，逐场 BOSS 战招募英杰，终集天下名将。</p></div>
+        <div class="mode-card"><h4>孟德宏图</h4><p>剧情模式 · 曹操、夏侯惇、夏侯渊五人起家，佩短剑与孟德新书，逐场招贤纳士。</p></div>
+        <div class="mode-card"><h4>虎踞江东</h4><p>剧情模式 · 孙权、太史慈、甘宁五人起家，佩攻速鞋，据长江天险图霸业。</p></div>
+        <div class="mode-card"><h4>战略模式</h4><p>内政 · 外交 · 进攻。经营城池、招揽人才、调兵遣将，一统中原。</p></div>
+        <div class="mode-card"><h4>乱世重征</h4><p>肉鸽轮回 · 三人起阵、兵士补位，每战三选一强化、路线随机，五层递进败北清零。</p></div>
+        <div class="mode-card"><h4>凤麾群雄</h4><p>架空剧情 · 貂蝉与吕布自并凉走散起家，对白抉择引出众多分支与结局。</p></div>
+        <div class="mode-card"><h4>王者之战</h4><p>联网排位 / 好友码 / 人机。各征召 5 将，随机等级 24–48，对称竞技无宝物。</p></div>
+        <div class="mode-card"><h4>遭遇之战</h4><p>随机阵容 · 随机装备 · 随机地形天气 · 随机阵型。神器独一份，连胜越高越刺激。</p></div>
+        <div class="mode-card"><h4>神兵逐鹿</h4><p>隐藏模式 · 全军 Lv48、神器尽入仓库，BOSS 战强敌环伺，唯善谋者能胜。</p></div>
+      </div>
+      <h4>双视觉风格 · 随时切换</h4>
+      <div class="mode-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="mode-card"><h4>HD-2D 重制风格</h4><p>高清地图、3D 阵营旗帜、全屏界面重绘、脸部扫描线与新战斗特效。</p></div>
+        <div class="mode-card"><h4>FC 原版风格</h4><p>经典像素、原汁原味。两版随时切换，玩法完全一致。</p></div>
+      </div>
+    </div>
+
+    <div class="shots">
+      <div class="shots-label">HD-2D 重制风格 · 游戏画面</div>
+      <div class="shots-row" data-style="hd2d">
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_menu.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_menu.jpg" alt="HD-2D 主菜单"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_battle.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_battle.jpg" alt="HD-2D 战斗"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_strategy.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_strategy.jpg" alt="HD-2D 战略地图"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_formation.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_formation.jpg" alt="HD-2D 编成"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_pvp.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_pvp.jpg" alt="HD-2D 王者之战"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_story.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/hd2d_story.jpg" alt="HD-2D 剧情"></button>
+      </div>
+      <div class="shots-label">FC 原版风格 · 游戏画面</div>
+      <div class="shots-row" data-style="fc">
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/fc_menu.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/fc_menu.jpg" alt="FC 主菜单"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/fc_battle.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/fc_battle.jpg" alt="FC 战斗"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/fc_strategy.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/fc_strategy.jpg" alt="FC 战略地图"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/fc_formation.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/fc_formation.jpg" alt="FC 编成"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/fc_pvp.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/fc_pvp.jpg" alt="FC 王者之战"></button>
+        <button class="shot" type="button" data-src="https://tsd2-web.pages.dev/assets/screenshots/fc_story.jpg"><img src="https://tsd2-web.pages.dev/assets/screenshots/fc_story.jpg" alt="FC 剧情"></button>
+      </div>
+      <div class="shots-hint">← 左右滑动查看更多画面 · 点击图片可放大 →</div>
+    </div>
+
+    <div class="dl">
+      <h3>立 即 下 载</h3>
+      <a class="btn" data-tsd2-dl href="https://twk2-web.app.workbuddy.host/tsd2-v3.0.29.apk?sharecode=GBLTZ3HZKK&v=3.0.29" download>高速下载吞食训练所 v3.0.29 APK（约 46.7 MB）<span class="dl-count">已被下载 <b id="tsd2-dl-count" style="color:#ffd24a">…</b> 次 · 历史累计</span></a>
+      <a class="btn sec" data-tsd2-dl href="https://foreveryp23.github.io/tsd2trainer/tsd2-trainer-formation-v3.0.29.apk" download>备用下载：GitHub（与上方同一安装包）</a>
+      <a class="btn sec" href="https://tsd2-web.pages.dev/" target="_blank" rel="noopener">网页版直接游玩（Cloudflare Pages）</a>
       <!-- v2.1.37 起：底包/更新包相关模块不再公开展示（保留代码，不启用） -->
-      <a class="btn" style="background:#1f7a3d;display:none" href="https://github.com/foreveryp23/tsd2trainer/releases/download/v2.1.34/tsd2-source.bin">📦 源码 · 全量底包（首次下载用）</a>
-      <a class="btn" style="background:#8a5a1f;display:none" href="tsd2-update-3.0.29.bin">📦 更新包（v3.0.29，累积包 · 含此前全部增量）</a>
-    </p>
+      <a class="btn" style="display:none" href="https://github.com/foreveryp23/tsd2trainer/releases/download/v2.1.34/tsd2-source.bin">源码 · 全量底包</a>
+      <a class="btn" style="display:none" href="tsd2-update-3.0.29.bin">更新包（v3.0.29）</a>
+    </div>
     <!-- 下载按钮点击计数：历史累计（跨版本不清零）。计数存于公共计数服务；拿不到就显示「…」，不影响下载。 -->
     <script>
     (function () {
@@ -110,20 +195,16 @@
       for (var i = 0; i < links.length; i++) links[i].addEventListener('click', hit);
     })();
     </script>
-    <div class="note" style="border-left-color:#1f7a3d;">
+    <div class="note">
       <b>APK 安装说明：</b>离线 WebView 安装包（包名 <code>com.fanmade.tsd2trainerv4</code>，apksigner v1+v2+v3 签名）。首次安装非商店 APK 需在系统设置中允许「安装未知来源应用」；资源全部内置、纯离线运行，无后台唤醒。横竖屏跟随系统「自动旋转」，也可在设置里手动切换。
     </div>
-    <div class="note" style="border-left-color:#1f7a3d;display:none">
-      <b>源码仓库（双包机制）：</b>源码分「全量底包 + 更新包」两种下载，配合使用即可在任何新环境恢复完整开发工程：
+    <div class="note" style="display:none">
+      <b>源码仓库（双包机制）：</b>源码分「全量底包 + 更新包」两种下载，配合使用即可在任何新环境恢复完整开发工程。
       <br>① <b>全量底包</b>（tsd2-source.bin，约 128MB，长期不变）——完整工程快照：游戏源码 + APK 壳层工程 + <b>签名密钥</b> + 构建工具 + 构建脚本 + 完整 git 历史 + 重建指南（BUILD.md）。
-      <br>② <b>更新包</b>（tsd2-update-x.y.z.bin，<b>每次发版一个，通常小于 1MB，且为累积式</b>——每个新版本包都包含此前所有更新包的内容）——自底包以来的全部变更文件 + 最新开发记录与使用说明。
-      <br>③ <b>恢复方法</b>：解压底包后，下载<b>最新一个</b>更新包覆盖（unzip -o），并按说明删除残留文件，即得最新工程——详见包内说明文档 / 重建指南。
+      <br>② <b>更新包</b>（tsd2-update-x.y.z.bin，<b>每次发版一个，通常小于 1MB，且为累积式</b>）——自底包以来的全部变更文件 + 最新开发记录与使用说明。
+      <br>③ <b>恢复方法</b>：解压底包后，下载<b>最新一个</b>更新包覆盖（unzip -o），并按说明删除残留文件，即得最新工程。
       <br>下载后把扩展名从 .bin 改回 .zip 再解压；工程以 Git 管理。
     </div>
-
-                
-
-                                                                          
       <h2>本次升级内容（v3.0.29）· 修 APK 军情框虚高 + 战略隔离界面缩放</h2><ul><li><b>HD-2D 战略模式 · 修复 APK 军情框虚高</b>：军情框内多处写死像素改为按视口等比，APK 上不再撑出一大块空白，与电脑界面比例一致。</li><li><b>HD-2D 战略模式 · 彻底隔离界面缩放</b>：此前设 +25% 缩放时战略界面仍被放大；现已完全独立，任意缩放档下战略界面恒为基准。</li></ul><h2>本次升级内容（v3.0.28）· HD 战略 START 入口 + 全量视口适配</h2><ul><li><b>HD-2D 战略模式 · 新增 START 按钮</b>：放在左栏最下方右下角，点击即可打开系统菜单（存档 / 回标题等），补上触屏玩家没有 START 入口的缺口。</li><li><b>HD-2D 战略模式 · 全量视口适配</b>：战略界面此前多处写死像素，APK 上左栏与战况框被拉大；现全部按视口等比缩放，PC 观感不变、手机显示正常。</li></ul><h2>本次升级内容（v3.0.27）· HD-2D 战略模式体验升级 + APK 图标修复</h2><ul><li><b>HD-2D 战略模式 · 读档界面重排版</b>：城图与菜单合为一张描金卡，城图保持大、菜单列收窄，消除硬缝与空荡，元素全保留。</li><li><b>HD-2D 战略模式 · 攻城冒烟</b>：敌方行动时地图上的被攻城池冒烟，玩家被攻 / AI 互攻 / 玩家攻城全覆盖，烟随城池等比、本回合结束消失。</li><li><b>HD-2D 战略模式 · 缩放解耦</b>：HD 的「界面缩放」不再影响战略模式，避免地图与面板放大错位。</li><li><b>修 APK 城池图标不显示</b>：图标文件名的中文编码在 APK 里出错导致 404，已改为英文名并全部重映射。</li></ul><h2>本次升级内容（v3.0.26）· HD-2D 战略模式正式上线 + 多项体验修复</h2><ul><li><b>HD-2D 战略模式正式上线</b>：战略模式首次拥有高清视觉风格，与经典 FC 风格并存、可随时切换，FC 玩法完全不变。特点：① 高清战略地图与高清城池图标，缩放平移更清晰；② 3D 阵营旗帜随风飘动，16 家势力各有专属单字；③ 全套界面重绘（选君主 / 军令 / 分配 / 装备 / 情报等），鼠标、触屏、键盘皆可操作，操作提示按钮可直接点击。</li><li><b>修 乱世重征排行榜记录补不回来</b>：服务器数据被清后，本地缓存曾导致记录永远不再上报；现改为先查服务器真实值，缺失则自动补报。</li><li><b>修 HD-2D 切回 FC 后手柄 A/B 重叠</b>：切换视觉风格后重新校准手柄按键位置，不再出现「两个 B 叠在一起」。</li><li><b>HD-2D 设置弹窗加宽</b>：由两列改为三列，选项更宽松。</li><li><b>HD-2D 片头海报每次闪烁换图</b>：画面更鲜活，不再固定轮转。</li></ul><h2>本次升级内容（v3.0.25）· 乱世重征全服排行榜 + 规则说明 + 模式菜单调整</h2><ul><li><b>乱世重征 · 全服排行榜</b>：读档界面、编成「查看」页、HD 编成右上角均显示自己的名次、总人数、榜首层数与本人最高层；只列自己、不显示他人昵称。仅破纪录时上报，10 分钟缓存，离线自动降级不影响游戏。</li><li><b>乱世重征 · 规则说明</b>：进入模式前先展示完整规则（含开篇引言），确认后才建档或读档；编成「查看」页末尾亦可随时翻阅同一份规则。</li><li><b>模式更名</b>：烽劫轮回 → <b>乱世重征</b>；章末 BOSS 后缀「烽劫主将」→「乱世枭雄」。</li><li><b>模式菜单调整</b>：乱世重征移至「开始训练」首位；三个剧情模式小字介绍以「剧情模式：」开头。</li><li><b>HD-2D 模式菜单布局</b>：按钮列左右收窄，配图等比放大，图片下沿与「王者之战」按钮下沿对齐；呼出隐藏模式神兵逐鹿时，模式介绍自动移到配图下方对齐。</li><li><b>修 阵亡者多轮后忽然复活</b>：旧存档中的血量坏值被误判为「新招募」而满血复活，已改为只有血量与上限同时缺失才算新人，其余一律视为阵亡。</li><li><b>修 战果界面</b>：内容超出屏幕时方向键无法滚动，现已支持上下滚动浏览。</li><li><b>修 HD 编成右上角状态行</b>：此前因选择器路径错误从未显示过，现已正常显示层数/武将/谋略点/仓位。</li><li><b>强 水边地形水面动效</b>：位移幅度约为原 4 倍，水面起伏更明显。</li></ul><h2>本次升级内容（v3.0.24）· 烽劫轮回容错重打 + HD 编成导航 + 水波动效</h2>
         <ul>
           <li>烽劫轮回：战败不再直接结束，名册尚有未阵亡武将即可回编成换人重打本层，全员阵亡才判轮回结束；阵亡武将挂墓碑，招魂后消除</li><li>烽劫轮回：战后谋略点回复当前等级上限的 20%（胜利时），战果窗标注「胜利 +N / 升级 +N」；我方先手偷袭的计策不消耗谋略点</li><li>HD-2D 编成方向键导航重做：下键直达顶部阵营按钮、左右预选高亮、A 确认才真选；右上角改为肉鸽实时数据（层数/武将/SP/仓位）</li><li>HD-2D 水地形海面轻波；战斗提示改为「双击空白处可切换全体」</li><li>修：建档时模式选择弹窗残留导致误选其它模式；选将态按上键误退出；凤麾群雄介绍补充架空剧情/类 AVG/多结局说明</li>
@@ -3066,5 +3147,22 @@
   });
 })();
 </script>
+
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+<script>
+(function(){
+  var lb = document.getElementById('lightbox'), lbi = document.getElementById('lightbox-img');
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = b.getAttribute('data-src');
+      if (src && lbi) { lbi.src = src; lb.classList.add('on'); }
+    });
+  });
+  function close(){ lb.classList.remove('on'); if(lbi) lbi.src=''; }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+
 </body>
 </html>
