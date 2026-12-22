@@ -166,7 +166,7 @@
 
     <div class="dl">
       <h3>立 即 下 载</h3>
-      <a class="btn" data-tsd2-dl href="https://twk2-web.app.workbuddy.host/tsd2-v3.0.31.apk?sharecode=GBLTZ3HZKK&v=3.0.31" download>高速下载吞食训练所 v3.0.31 APK（约 48.2 MB）<span class="dl-count">已被下载 <b id="tsd2-dl-count" style="color:#ffd24a">…</b> 次 · 历史累计</span></a>
+      <a class="btn" data-tsd2-dl href="https://twk2-web.app.workbuddy.host/tsd2-v3.0.31.apk?sharecode=GBLTZ3HZKK&v=3.0.31" download>高速下载吞食训练所 v3.0.31 APK（<span id="tsd2-dl-size">约 48.2 MB</span>）<span class="dl-count">已被下载 <b id="tsd2-dl-count" style="color:#ffd24a">…</b> 次 · 历史累计</span></a>
       <a class="btn sec" data-tsd2-dl href="https://foreveryp23.github.io/tsd2trainer/tsd2-trainer-formation-v3.0.31.apk" download>备用下载：GitHub（与上方同一安装包）</a>
       <a class="btn sec" href="https://tsd2-web.pages.dev/" target="_blank" rel="noopener">网页版直接游玩（Cloudflare Pages）</a>
       <!-- v2.1.37 起：底包/更新包相关模块不再公开展示（保留代码，不启用） -->
@@ -195,6 +195,27 @@
       // 两个下载按钮共用同一个 hit()：点任一链接，历史总数都 +1
       var links = document.querySelectorAll('a[data-tsd2-dl]');
       for (var i = 0; i < links.length; i++) links[i].addEventListener('click', hit);
+    })();
+    </script>
+    <script>
+    /* 2026-12-23：下载体积运行时智能检测（用户）：HEAD 备用包读 Content-Length → 回填「约 X MB」。
+     * 页面静态值只作首屏兜底；检测失败保持原样，不影响下载。 */
+    (function () {
+      var el = document.getElementById('tsd2-dl-size');
+      if (!el || !window.fetch) return;
+      var links = document.querySelectorAll('a[data-tsd2-dl]');
+      var url = '';
+      for (var i = 0; i < links.length; i++) {
+        if (/tsd2-trainer-formation-v[0-9.]+\.apk/.test(links[i].href)) { url = links[i].href; break; }
+      }
+      if (!url) return;
+      fetch(url, { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r : null; })
+        .then(function (r) {
+          var n = r && parseInt(r.headers.get('content-length'), 10);
+          if (n > 0) el.textContent = '约 ' + (n / 1048576).toFixed(1) + ' MB';
+        })
+        .catch(function () {});
     })();
     </script>
     <div class="note">
