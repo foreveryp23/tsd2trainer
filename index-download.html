@@ -115,7 +115,7 @@
   <div class="wrap">
     <div class="hero">
       <img class="hero-poster" src="https://twk2-web.app.workbuddy.host/assets/mode-pics/all-heroes.png?sharecode=GBLTZ3HZKK" alt="吞食训练所全员海报">
-      <div class="hero-release">吞食训练所 v3.0.33 现已发布</div>
+      <div class="hero-release">吞食训练所 v3.0.34 现已发布</div>
     </div>
 
     <div class="intro">
@@ -166,12 +166,12 @@
 
     <div class="dl">
       <h3>立 即 下 载</h3>
-      <a class="btn" data-tsd2-dl href="https://twk2-web.app.workbuddy.host/tsd2-v3.0.33.apk?sharecode=GBLTZ3HZKK&v=3.0.33" download>高速下载吞食训练所 v3.0.33 APK（<span id="tsd2-dl-size">约 48.3 MB</span>）<span class="dl-count">已被下载 <b id="tsd2-dl-count" style="color:#ffd24a">…</b> 次 · 历史累计</span></a>
-      <a class="btn sec" data-tsd2-dl href="https://foreveryp23.github.io/tsd2trainer/tsd2-trainer-formation-v3.0.33.apk" download>备用下载：GitHub（与上方同一安装包）</a>
+      <a class="btn" data-tsd2-dl href="https://twk2-web.app.workbuddy.host/tsd2-v3.0.34.apk?sharecode=GBLTZ3HZKK&v=3.0.34" download>高速下载吞食训练所 v3.0.34 APK（<span id="tsd2-dl-size">约 48.3 MB</span>）<span class="dl-count">已被下载 <b id="tsd2-dl-count" style="color:#ffd24a">…</b> 次 · 历史累计</span></a>
+      <a class="btn sec" data-tsd2-dl href="https://foreveryp23.github.io/tsd2trainer/tsd2-trainer-formation-v3.0.34.apk" download>备用下载：GitHub（与上方同一安装包）</a>
       <a class="btn sec" href="https://tsd2-web.pages.dev/" target="_blank" rel="noopener">网页版直接游玩（Cloudflare Pages）</a>
       <!-- v2.1.37 起：底包/更新包相关模块不再公开展示（保留代码，不启用） -->
       <a class="btn" style="display:none" href="https://github.com/foreveryp23/tsd2trainer/releases/download/v2.1.34/tsd2-source.bin">源码 · 全量底包</a>
-      <a class="btn" style="display:none" href="tsd2-update-3.0.33.bin">更新包（v3.0.33）</a>
+      <a class="btn" style="display:none" href="tsd2-update-3.0.34.bin">更新包（v3.0.34）</a>
     </div>
     <!-- 下载按钮点击计数：历史累计（跨版本不清零）。计数存于公共计数服务；拿不到就显示「…」，不影响下载。 -->
     <script>
@@ -228,7 +228,15 @@
       <br>③ <b>恢复方法</b>：解压底包后，下载<b>最新一个</b>更新包覆盖（unzip -o），并按说明删除残留文件，即得最新工程。
       <br>下载后把扩展名从 .bin 改回 .zip 再解压；工程以 Git 管理。
     </div>
-      <h2>本次升级内容（v3.0.33）· 重制版母带三源回退 + K30 适配与战略触控手感</h2>
+      <h2>本次升级内容（v3.0.34）· 主菜单战斗同源天气地形 + 两段单击</h2>
+        <ul>
+          <li><b>HD-2D 主菜单随机天气与地形</b>：直接复用战斗的 HD 天气渲染与地形背景；首次进入游戏固定城池地形，从战斗或真正进入战略地图后回主菜单，地形与天气同时刷新，主菜单与子菜单来回切换不变。只显示天气粒子与雷暴水花，晴天为暖阳光束与轻浮尘。</li>
+          <li><b>HD-2D 人物两段单击</b>：编成名册行 / 出阵队伍槽、战略地图城池，触屏与鼠标均为「第一次点移光标，再点进入弹窗 / 菜单」；底部菜单按钮、阵营标签、装备与阵型选择条仍单击直达。</li>
+          <li><b>HD-2D 战略地图越界背景</b>：拖到边缘露出的黑底改为四边镜像外延并渐隐入墨色，与地图等比对齐，城池坐标与触控手感不变。</li>
+          <li><b>HD-2D 编成「查看」规则排版</b>：规则区字号与行距对齐上方信息，保留分割线；另补战略模式动效开关与老安卓内核布局兼容。</li>
+        </ul>
+
+                <h2>本次升级内容（v3.0.33）· 重制版母带三源回退 + K30 适配与战略触控手感</h2>
         <ul>
           <li>重制版 BGM 改为三源顺序回退（Cloudflare Pages → github.io 专用仓 → KStore），每源 8s 超时、任一成功即写 IndexedDB；三源均为当前自剪 26 首母带，字节逐首校验一致。</li><li>HD-2D 战略模式触屏升级为相册级手势（二维橡皮筋、惯性收尾、双击进菜单防误触），机略设置新增「战略模式动效」开关（默认开，控制旗帜摆动）。</li><li>K30 等老 Android WebView 全面兼容（inset / :has() / flex gap / aspect-ratio / 语法降级兜底），行动画面框与播报条按 --su 等比对齐；HD-2D 战斗特效左上角放大错位根治。</li>
 
